@@ -1,0 +1,70 @@
+Good point — let’s complement it including **Zipkin**.
+
+---
+
+Service C receives a client request and makes an internal call to Service B. To properly track this distributed flow, we use distributed tracing with unique identifiers.
+
+Using **Spring Boot** together with **Spring Observability**, the application automatically generates and propagates tracing identifiers across microservices.
+
+---
+
+## 🔎 Request Flow
+
+1. **Service C** receives the client request.
+2. Service C calls **Service B** internally.
+3. Service B processes the request and returns a response to Service C.
+4. Service C returns the final response to the client.
+
+**Total response time:**
+
+> Total Time = Service C processing time + Service B processing time
+
+---
+
+## 🆔 Distributed Tracing Identifiers
+
+### 🔹 Trace ID
+
+* Represents the entire lifecycle of a request.
+* Shared across all involved microservices.
+* Allows full end-to-end tracking.
+
+### 🔹 Span ID
+
+* Represents a specific operation within a service.
+* Each microservice generates its own Span ID.
+* Provides detailed timing information.
+
+Example structure:
+
+* Trace ID: 12345
+
+  * Span 1 → Service C (receives request)
+  * Span 2 → Service B (internal processing)
+  * Span 3 → Service C (final response handling)
+
+---
+
+## 📊 Sending Data to Zipkin
+
+The Trace IDs and Span IDs are exported to **Zipkin**, a distributed tracing system used to:
+
+* Visualize request flows
+* Analyze latency between services
+* Identify bottlenecks
+* Detect failures
+* Understand service dependencies
+
+Zipkin provides a graphical interface where you can see the entire request timeline, including how long each service took to process its part of the request.
+
+---
+
+## 🎯 Benefits
+
+* End-to-end visibility across microservices
+* Performance monitoring
+* Faster debugging
+* Clear latency breakdown per service
+* Better system observability
+
+This architecture ensures complete traceability in distributed systems and significantly improves monitoring and troubleshooting capabilities.

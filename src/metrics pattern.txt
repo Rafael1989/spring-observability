@@ -1,0 +1,30 @@
+To monitor the health and overall integrity of microservices, it is important to expose operational and diagnostic information about each application.
+
+This includes:
+
+* **Application health status** – to verify whether services are running properly
+* **General application information** – version, build details, and environment data
+* **Metrics** – performance indicators such as memory usage, CPU, request count, and latency
+* **Available endpoints** – to understand what APIs are exposed
+
+A common approach in the Spring ecosystem is to use **Spring Boot** with **Spring Boot Actuator**, which provides built-in endpoints to expose all this operational data.
+
+By leveraging Actuator APIs, you can access:
+
+* **`/health`** – Application health status (including database, disk space, and custom checks)
+* **`/info`** – General application information
+* **`/metrics`** – Application and JVM metrics
+* **`/mappings`** – List of all request mappings (available endpoints)
+* **`/env`** – Environment properties
+* **`/configprops`** – Configuration properties
+* **`/beans`** – Registered Spring beans
+* **`/caches`** – Cache statistics and configuration
+* **`/loggers`** – Logger configuration and dynamic log level management
+* **`/logfile`** – Access to application log files (if enabled)
+* **`/threaddump`** – Thread dump for debugging
+* **`/auditevents`** – Security and audit-related events
+* **`/sessions`** – Active HTTP sessions (when Spring Session is used)
+
+Using Actuator improves observability, simplifies troubleshooting, and enables integration with monitoring systems such as Prometheus, Grafana, or centralized logging platforms.
+
+For production environments, it is essential to properly secure these endpoints, exposing only the necessary ones and protecting them with authentication and authorization mechanisms.
